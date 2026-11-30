@@ -96,7 +96,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  3500,
         "image":  "images/facefact.webp",
-        "outOfStock": true
+        "outOfStock": false
 
     },
     {
