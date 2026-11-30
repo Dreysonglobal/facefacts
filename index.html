@@ -107,6 +107,22 @@
   </header>
 
   <main>
+    <section class="bf-banner" aria-labelledby="bf-banner-title">
+      <div class="bf-banner-seal">
+        <img src="images/black-friday-badge.svg" alt="Black Friday Beauty Sale badge for Facefacts Nigeria" width="148" height="148" />
+      </div>
+      <div class="bf-banner-copy">
+        <p class="bf-kicker">Facefacts Nigeria &middot; Limited Time</p>
+        <h2 id="bf-banner-title">BLACK FRIDAY <span class="bf-title-gold">BEAUTY SALE!</span></h2>
+        <p class="bf-line">Your Favourite Facefacts Products at Special Prices.</p>
+        <p class="bf-line bf-line-strong">Shop Your Beauty Essentials Today!</p>
+        <div class="bf-banner-actions">
+          <a class="bf-shop-btn" href="#catalogue">SHOP NOW</a>
+          <span class="bf-banner-note">While stocks last</span>
+        </div>
+      </div>
+    </section>
+
     <section class="hero hero-slider">
       <div class="hero-media">
         <img id="hero-image" src="" alt="Featured skincare product" />
@@ -139,7 +155,12 @@
       </p>
     </section>
 
-    <section>
+    <section id="catalogue" aria-label="Black Friday product catalogue">
+      <div class="bf-strip">
+        <span class="bf-strip-badge">Black Friday</span>
+        <p>Special prices across the full Facefacts collection.</p>
+        <span class="bf-strip-save">Save &#8358;500</span>
+      </div>
       <p id="result-count" class="result-count"></p>
       <div id="product-grid" class="product-grid"></div>
       <div id="pagination" class="pagination" aria-label="Product navigation">
@@ -358,6 +379,7 @@
     <div class="product-details-content">
       <img id="details-image" src="" alt="" />
       <div>
+        <div id="details-promo" class="details-promo"></div>
         <p id="details-description"></p>
       </div>
     </div>
