@@ -2063,15 +2063,15 @@ verification.form.addEventListener("submit", function (e) {
   e.preventDefault();
   const formData = new FormData(verification.form);
   const lines = [
-    "Hello Facefacts Nigeria, I would like to verify a Facefacts product.",
+    "Hello Facefacts Nigeria, I would like to submit a complaint about a Facefacts product.",
     "",
-    "Name: " + formData.get("name"),
-    "Phone: " + formData.get("phone"),
-    "Purchase address: " + (formData.get("purchaseAddress") || "Not provided"),
-    "Vendor: " + (formData.get("vendor") || "Not provided")
+    "Name: " + String(formData.get("name") || "").trim(),
+    "Phone: " + String(formData.get("phone") || "").trim(),
+    "Complaint: " + String(formData.get("complaint") || "").trim(),
+    "Address or vendor: " + (String(formData.get("purchaseInfo") || "").trim() || "Not provided")
   ];
   const url = "https://wa.me/2348035143118?text=" + encodeURIComponent(lines.join("\n"));
-  window.open(url, "_blank");
+  window.open(url, "_blank", "noopener");
 });
 el.clearCart.addEventListener("click", function () {
   state.cart.clear();

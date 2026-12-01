@@ -750,6 +750,29 @@ select {
   gap: 0.4rem;
 }
 
+.verification-field-wide {
+  grid-column: 1 / -1;
+}
+
+.verification-field textarea {
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+  box-shadow: 0 3px 12px rgba(35, 67, 91, 0.04);
+}
+
+.verification-field textarea:focus {
+  outline: 2px solid rgba(82, 127, 159, 0.35);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
 .verification-field label {
   font-size: 0.9rem;
   font-weight: 700;
