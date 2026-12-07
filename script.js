@@ -294,7 +294,8 @@ const products =[
         "name":  "Facefacts, orange blemish patches",
         "brand":  "Facefacts",
         "price":  2000,
-        "image":  "images/Facefacts, orange blemish patches.webp"
+        "image":  "images/Facefacts, orange blemish patches.webp",
+        "outOfStock": true
     },
     {
         "id":  53,
@@ -568,7 +569,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  1300,
         "image":  "images/Facefacts, cleansing cucumber mud mask.webp",
-        "outOfStock": true
+        "outOfStock": false
     },
     {
         "id":  91,
