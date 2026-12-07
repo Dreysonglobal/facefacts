@@ -11,9 +11,6 @@ const BANK_DETAILS = {
   accountNumber: "5600042666",
   accountName: "Acavien Nig Ltd"
 };
-const BLACK_FRIDAY = {
-  savings: 500
-};
 const NIGERIAN_STATES = [
   "Abia",
   "Adamawa",
@@ -1268,7 +1265,6 @@ const el = {
     detailsBrand: document.getElementById("details-brand"),
     detailsTitle: document.getElementById("details-title"),
     detailsImage: document.getElementById("details-image"),
-    detailsPromo: document.getElementById("details-promo"),
     detailsDescription: document.getElementById("details-description")
 };
 const verification = {
@@ -1279,20 +1275,6 @@ const verification = {
 };
 function formatNaira(value) {
   return "₦" + Number(value || 0).toLocaleString("en-NG");
-}
-function blackFridayBadgeMarkup() {
-  return "<span class=\"bf-badge\"><span>Black</span><em>Friday</em></span>";
-}
-function blackFridayPriceMarkup(price) {
-  const salePrice = Number(price) || 0;
-  const wasPrice = salePrice + BLACK_FRIDAY.savings;
-  return "<div class=\"bf-price\">" +
-    "<span class=\"bf-price-was\">" + formatNaira(wasPrice) + "<span class=\"sr-only\"> (original price)</span></span>" +
-    "<div class=\"bf-price-now\">" +
-    "<span class=\"price\">" + formatNaira(salePrice) + "</span>" +
-    "<span class=\"bf-save\">SAVE " + formatNaira(BLACK_FRIDAY.savings) + "</span>" +
-    "</div>" +
-    "</div>";
 }
 function showCartToast(message) {
   if (!el.cartToast) return;
@@ -1482,17 +1464,16 @@ function renderProducts() {
             : "<button class=\"add-btn\" data-action=\"add\" data-id=\"" + p.id + "\">Add to Cart</button>";
         const detailsButton = "<button class=\"about-btn\" data-action=\"details\" data-id=\"" + p.id + "\" type=\"button\">About</button>";
     return "<article class=\"card" + (outOfStock ? " out-of-stock" : "") + "\">" +
-      "<div class=\"bf-card-media\">" +
       "<img src=\"" + encodeURI(p.image) + "\" alt=\"" + p.name + "\" loading=\"lazy\" />" +
-      blackFridayBadgeMarkup() +
-      "</div>" +
       "<div class=\"card-body\">" +
       "<p class=\"brand\">" + p.brand + "</p>" +
       "<h3 class=\"title\">" + p.name + "</h3>" +
       "<p class=\"meta\">" + p.category + "</p>" +
       stockBadge +
-      blackFridayPriceMarkup(p.price) +
-      "<div class=\"card-actions\">" + detailsButton + buttonMarkup + "</div>" +
+      "<div class=\"price-row\">" +
+      "<span class=\"price\">" + formatNaira(p.price) + "</span>" +
+            "<div class=\"card-actions\">" + detailsButton + buttonMarkup + "</div>" +
+      "</div>" +
       "</div>" +
       "</article>";
   }).join("");
@@ -1506,9 +1487,6 @@ function openProductDetails(id) {
     el.detailsTitle.textContent = product.name;
     el.detailsImage.src = encodeURI(product.image);
     el.detailsImage.alt = product.name;
-    if (el.detailsPromo) {
-      el.detailsPromo.innerHTML = blackFridayBadgeMarkup() + blackFridayPriceMarkup(product.price);
-    }
     el.detailsDescription.textContent = details.description;
     el.productDetails.showModal();
 }
