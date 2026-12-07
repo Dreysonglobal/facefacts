@@ -316,7 +316,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  3000,
         "image":  "images/Facefacts, hyaluronic face cream.webp",
-        "outOfStock": true
+        "outOfStock": false
     },
     {
         "id":  56,
@@ -1095,7 +1095,8 @@ const products =[
         "name":  "Facefact, Lip Butter SPF 50 Passion Fruit",
         "brand":  "Facefacts",
         "price":  3000,
-        "image":  "images/Facefact Lip Butter SPF 50, Passion Fruit.webp"
+        "image":  "images/Facefact Lip Butter SPF 50, Passion Fruit.webp",
+        "outOfStock": true
     },
     {
         "id":  450,
@@ -1369,6 +1370,12 @@ const heroSlides = [
     caption: "Add your products, review your cart, and send your complete order instantly."
   }
 ];
+const FESTIVE_TAGS = [
+  "Festive Favourite",
+  "Christmas Beauty Essential",
+  "Detty December Pick",
+  "Holiday Glow Essential"
+];
 function setupHeroSlider() {
   if (!el.heroImage || !el.heroDots || !el.heroTitle || !el.heroCaption) return;
   el.heroDots.innerHTML = heroSlides.map(function (_, i) {
@@ -1456,14 +1463,19 @@ function renderProducts() {
   const pageData = getPageData(filtered);
   const list = pageData.items;
   el.resultCount.textContent = "Showing " + pageData.startIndex + "-" + pageData.endIndex + " of " + filtered.length + " products";
-  el.grid.innerHTML = list.map(function (p) {
+  el.grid.innerHTML = list.map(function (p, index) {
     const outOfStock = Boolean(p.outOfStock);
+    const festiveLabel = !outOfStock && index % 6 === 1
+      ? FESTIVE_TAGS[Math.floor(index / 6) % FESTIVE_TAGS.length]
+      : "";
+    const festiveTag = festiveLabel ? "<span class=\"card-festive-tag\">" + festiveLabel + "</span>" : "";
     const stockBadge = outOfStock ? "<p class=\"stock-badge\">Out of Stock</p>" : "";
     const buttonMarkup = outOfStock
       ? "<button class=\"add-btn disabled\" type=\"button\" disabled aria-disabled=\"true\">Out of Stock</button>"
             : "<button class=\"add-btn\" data-action=\"add\" data-id=\"" + p.id + "\">Add to Cart</button>";
         const detailsButton = "<button class=\"about-btn\" data-action=\"details\" data-id=\"" + p.id + "\" type=\"button\">About</button>";
     return "<article class=\"card" + (outOfStock ? " out-of-stock" : "") + "\">" +
+      festiveTag +
       "<img src=\"" + encodeURI(p.image) + "\" alt=\"" + p.name + "\" loading=\"lazy\" />" +
       "<div class=\"card-body\">" +
       "<p class=\"brand\">" + p.brand + "</p>" +
