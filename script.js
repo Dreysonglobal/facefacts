@@ -446,7 +446,8 @@ const products =[
         "name":  "Facefacts, ceramide moisturizing body lotion",
         "brand":  "Facefacts",
         "price":  6000,
-        "image":  "images/Facefacts, ceramide moisturizing body lotion.webp"
+        "image":  "images/Facefacts, ceramide moisturizing body lotion.webp",
+        "outOfStock": true
     },
     {
         "id":  74,
@@ -1104,7 +1105,8 @@ const products =[
         "name":  "Facefact, Lip Butter SPF 50 Blush Coral",
         "brand":  "Facefacts",
         "price":  3000,
-        "image":  "images/Facefact, Lip Butter SPF 50 Blush Coral.webp"
+        "image":  "images/Facefact, Lip Butter SPF 50 Blush Coral.webp",
+        "outOfStock": true
     },
     {
         "id":  451,
@@ -1125,7 +1127,8 @@ const products =[
         "name":  "Facefact, Lip Butter SPF 50 Red Cherry",
         "brand":  "Facefacts",
         "price":  3000,
-        "image":  "images/Facefact, Lip Butter SPF 50 Red Cherry.webp"
+        "image":  "images/Facefact, Lip Butter SPF 50 Red Cherry.webp",
+        "outOfStock": true
     },
     {
         "id":  454,
