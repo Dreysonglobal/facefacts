@@ -726,8 +726,9 @@ const products =[
         "name":  "Facefacts, ceramide hydrating gentle cleanser",
         "brand":  "Facefacts",
         "price":  4500,
-        "image":  "images/127- Facefacts, ceramide hydrating gentle cleanser 4500naira.jpg"
-    },
+        "image":  "images/127- Facefacts, ceramide hydrating gentle cleanser 4500naira.jpg",
+        "outOfStock": true
+    }, 
     {
         "id":  127,
         "name":  "Facefacts, ceramide oil control foaming cleanser",
