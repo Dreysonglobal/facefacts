@@ -355,7 +355,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  3000,
         "image":  "images/Facefacts, vitamin c eye cream.webp",
-        "outOfStock": true
+        "outOfStock": false
     },
     {
         "id":  61,
@@ -712,7 +712,8 @@ const products =[
         "name":  "Facefacts, ceramide foaming cleanser",
         "brand":  "Facefacts",
         "price":  6000,
-        "image":  "images/125- Facefacts, ceramide foaming cleanser 6000naira.jpg"
+        "image":  "images/125- Facefacts, ceramide foaming cleanser 6000naira.jpg",
+        "outOfStock": true
     },
     {
         "id":  125,
@@ -735,7 +736,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  6500,
         "image":  "images/128- Facefacts, ceramide oil control foaming cleanser 6500.jpg",
-        "outOfStock": true
+        "outOfStock": false
     },
     {
         "id":  128,
@@ -1182,7 +1183,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  6500,
         "image":  "images/127- Facefacts, ceramide hydrating gentle cleanser 4500naira.jpg",
-        "outOfStock": true
+        "outOfStock": false
     }
     
     
