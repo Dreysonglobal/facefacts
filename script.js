@@ -462,7 +462,8 @@ const products =[
         "name":  "Facefacts, ceramide moisturing cream",
         "brand":  "Facefacts",
         "price":  6500,
-        "image":  "images/Facefacts, ceramide moisturing cream.webp"
+        "image":  "images/Facefacts, ceramide moisturing cream.webp",
+        "outOfStock": true
     },
     {
         "id":  76,
@@ -1183,7 +1184,7 @@ const products =[
         "brand":  "Facefacts",
         "price":  6500,
         "image":  "images/127- Facefacts, ceramide hydrating gentle cleanser 4500naira.jpg",
-        "outOfStock": false
+        "outOfStock": true
     }
     
     
