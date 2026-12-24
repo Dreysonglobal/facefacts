@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Facefacts Nigeria | Shop Facefacts Skincare in Nigeria</title>
-  <meta name="description" content="Shop Facefacts skincare, beauty, body care and fragrance in Nigeria. Browse authentic products, view prices and order from Facefacts Nigeria via WhatsApp." />
+  <title>Holiday Break | Facefacts Nigeria</title>
+  <meta name="description" content="Facefacts Nigeria is taking a holiday break from 24 December 2026 and will reopen on 11 January 2027." />
   <meta name="keywords" content="Facefacts Nigeria, Facefacts skincare Nigeria, Facefacts products Lagos, Facefacts products Nigeria, Facefacts store" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="icon" type="image/png" href="images/logo.png" />
@@ -81,6 +81,24 @@
   </script>
 </head>
 <body>
+  <main class="holiday-closure" aria-labelledby="holiday-title">
+    <span class="holiday-star holiday-star--one" aria-hidden="true">&#10022;</span>
+    <span class="holiday-star holiday-star--two" aria-hidden="true">&#10022;</span>
+    <span class="holiday-star holiday-star--three" aria-hidden="true">&#10022;</span>
+    <section class="holiday-card">
+      <img class="holiday-logo" src="images/logo.png" alt="Facefacts Nigeria" />
+      <p class="holiday-eyebrow">A little festive pause</p>
+      <h1 id="holiday-title">Closed for the holidays</h1>
+      <p class="holiday-message">We’re taking a short break to celebrate the season. Thank you for being part of our year — we can’t wait to welcome you back!</p>
+      <div class="holiday-dates">
+        <span class="holiday-date-label">We’ll be back</span>
+        <strong>Monday, 11 January 2027</strong>
+      </div>
+      <p class="holiday-signoff">Wishing you a joyful Christmas and a glowing New Year <span aria-hidden="true">&#10024;</span></p>
+    </section>
+    <p class="holiday-period">Closed from 24 December 2026</p>
+  </main>
+  <template>
   <button id="verify-toggle" class="verify-banner" type="button" aria-haspopup="dialog" aria-controls="verify-dialog" aria-label="Do you have any complaint about the Facefacts products that you bought? Click here to state your complaint.">
     <span class="verify-marquee" aria-hidden="true">
       <span class="verify-marquee-message"><span class="verify-smiley">☺</span> Do you have any complaint about the Facefacts products that you bought? Click here to state your complaint.</span>
@@ -451,6 +469,26 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  </template>
+  <script>
+    const [month, day, year] = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Africa/Lagos",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date()).split("/");
+    const today = `${year}-${month}-${day}`;
+
+    if (today < "2026-12-24" || today >= "2027-01-11") {
+      const storefront = document.querySelector("template").content.cloneNode(true);
+      document.body.replaceChildren(storefront);
+      document.title = "Facefacts Nigeria | Shop Facefacts Skincare in Nigeria";
+      document.querySelector('meta[name="description"]').content =
+        "Shop Facefacts skincare, beauty, body care and fragrance in Nigeria. Browse authentic products, view prices and order from Facefacts Nigeria via WhatsApp.";
+      const appScript = document.createElement("script");
+      appScript.src = "script.js";
+      document.body.append(appScript);
+    }
+  </script>
 </body>
 </html>
